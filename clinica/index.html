@@ -6,8 +6,9 @@
     <title>Clínica · Kadan</title>
     <meta
       name="description"
-      content="Sistema da clínica: agenda, prontuário, financeiro e portal do paciente."
+      content="Sistema da clínica Kadan: agenda, prontuário, financeiro e o portal do paciente."
     />
+    <link rel="icon" href="../marca/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,52 +19,107 @@
   </head>
   <body>
     <header class="topo">
-      <a class="marca" href="../">Kadan</a>
+      <a class="marca" href="../"><img src="../marca/figura.png" alt="" /> Kadan</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
       <nav class="menu">
-        <a href="./">Clínica</a>
-        <a href="../barbearia/">Barbearia</a>
+        <div class="solucoes">
+          <button class="solucoes-botao" type="button" aria-expanded="false">Soluções</button>
+          <div class="solucoes-lista">
+            <a class="opcao" href="./">Clínica</a>
+            <a class="opcao" href="../barbearia/">Barbearia</a>
+          </div>
+        </div>
       </nav>
     </header>
     <main>
-      <section class="faixa clinica">
-        <div class="faixa-miolo">
+      <section class="abertura clinica">
+        <div class="abertura-miolo">
           <p class="olho">Clínica</p>
-          <h1>O dia da recepção e a casa do paciente.</h1>
+          <h1>A recepção no controle. O paciente em casa.</h1>
           <p>
             A equipe marca, registra e recebe. O paciente confirma a consulta, vê o que ficou em
             aberto e baixa a declaração de imposto de renda.
           </p>
         </div>
       </section>
-      <section class="grade">
-        <article class="bloco">
-          <h2>Na clínica</h2>
-          <ul>
-            <li>Agenda do dia, da semana e do mês, com bloqueio de horário.</li>
-            <li>Pacientes, histórico e prontuário, com documento e anexo.</li>
-            <li>Financeiro do que entrou, do que está em aberto e do que atrasou.</li>
-            <li>Relatórios de ocupação, falta e cancelamento.</li>
-            <li>Link de cobrança para o saldo da consulta.</li>
-          </ul>
-        </article>
-        <article class="bloco">
-          <h2>No portal</h2>
-          <ul>
-            <li>Consultas, confirmação e o valor em aberto.</li>
-            <li>Prontuário que a clínica liberou.</li>
-            <li>Declaração de imposto de renda do ano, em PDF.</li>
-          </ul>
-        </article>
+      <section class="exemplo clinica" id="exemplo">
+        <p class="olho">Exemplo do sistema</p>
+        <h2>Marque a consulta. O paciente vê na hora.</h2>
+        <p>Os nomes são de exemplo. O valor entra em aberto na hora em que a consulta é marcada.</p>
+        <div class="telas">
+          <div class="tela" data-lado="recepcao"></div>
+          <div class="tela" data-lado="paciente"></div>
+        </div>
+      </section>
+      <section class="visor clinica">
+        <div class="visor-topo">
+          <h2>A clínica inteira, dos dois lados.</h2>
+          <div class="visor-abas">
+            <button type="button" class="ativo" data-aba="equipe">A equipe</button>
+            <button type="button" data-aba="paciente">O paciente</button>
+          </div>
+        </div>
+        <div class="visor-painel ativo" data-painel="equipe">
+          <article>
+            <span>Financeiro</span>
+            <strong>O caixa acompanha a agenda.</strong>
+            <p>O que entrou, o que está em aberto e o que atrasou. A recepção recebe a consulta sem sair do dia.</p>
+          </article>
+          <article>
+            <span>Agenda</span>
+            <strong>O dia, a semana e o mês.</strong>
+            <p>Horário bloqueado quando a sala não atende. Comparecimento e falta ficam registrados.</p>
+          </article>
+          <article>
+            <span>Prontuário</span>
+            <strong>O histórico fica com a equipe.</strong>
+            <p>Diagnóstico, documento e anexo. A clínica escolhe o que o paciente pode ver.</p>
+          </article>
+          <article>
+            <span>Relatórios</span>
+            <strong>Ocupação, falta e cancelamento.</strong>
+            <p>A clínica vê o movimento do período, sem montar planilha.</p>
+          </article>
+        </div>
+        <div class="visor-painel" data-painel="paciente">
+          <article>
+            <span>Pagamento</span>
+            <strong>O paciente paga pelo próprio portal.</strong>
+            <p>A consulta em aberto vira um pagamento, uma a uma ou o saldo todo, sem ir à recepção.</p>
+          </article>
+          <article>
+            <span>Prontuário</span>
+            <strong>Ele vê o que a clínica liberou.</strong>
+            <p>Diagnóstico, documento e anexo aparecem no portal. O restante fica só com a equipe.</p>
+          </article>
+          <article>
+            <span>Consultas</span>
+            <strong>Confirma e acompanha o valor.</strong>
+            <p>As próximas consultas, a confirmação e o que ainda está em aberto.</p>
+          </article>
+          <article>
+            <span>Imposto de renda</span>
+            <strong>A declaração sai em PDF.</strong>
+            <p>O ano dos recebimentos, pronto para o paciente baixar.</p>
+          </article>
+        </div>
       </section>
       <section class="chamada">
-        <h2>A demonstração é na chamada.</h2>
+        <h2>Quinze minutos na chamada.</h2>
         <p>
-          Cerca de 15 minutos, com dados de exemplo. Você vê a agenda, o prontuário e o financeiro.
-          Nada é instalado no computador.
+          Você vê a agenda, o prontuário e o financeiro, com dados de exemplo. Nada é instalado no
+          computador.
         </p>
-        <a href="mailto:kadan.admin@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20da%20cl%C3%ADnica">Pedir demonstração</a>
       </section>
     </main>
-    <footer class="rodape">Kadan · Clínica</footer>
+    <footer class="rodape">
+      <span>Kadan · Clínica</span>
+      <a href="../">Voltar ao início</a>
+    </footer>
+    <a class="whatsapp" href="https://wa.me/5515920081148?text=Ol%C3%A1%2C%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o%20da%20cl%C3%ADnica." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.15h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.15c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.15-1.53-1.15-2.92s.73-2.07.99-2.35c.26-.28.57-.35.76-.35h.55c.18 0 .41-.03.64.48.24.55.8 1.9.87 2.04.07.14.12.3.02.48-.09.18-.14.3-.27.46-.13.16-.28.35-.4.47-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.79.99.88 1.82 1.15 2.08 1.28.26.13.41.11.56-.07.15-.17.65-.76.82-1.02.17-.26.35-.21.58-.13.24.09 1.52.72 1.78.85.26.13.43.19.5.3.06.11.06.63-.18 1.31z"/></svg>
+    </a>
+    <script src="../site.js"></script>
+    <script src="exemplo.js"></script>
   </body>
 </html>

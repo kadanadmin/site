@@ -6,8 +6,9 @@
     <title>Barbearia · Kadan</title>
     <meta
       name="description"
-      content="Sistema da barbearia: o cliente agenda sozinho, a equipe vê cadeira, ociosidade e faturamento."
+      content="Sistema da barbearia Kadan: o cliente agenda sozinho e a equipe vê cadeira, ociosidade e faturamento."
     />
+    <link rel="icon" href="../marca/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,52 +19,107 @@
   </head>
   <body>
     <header class="topo">
-      <a class="marca" href="../">Kadan</a>
+      <a class="marca" href="../"><img src="../marca/figura.png" alt="" /> Kadan</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
       <nav class="menu">
-        <a href="../clinica/">Clínica</a>
-        <a href="./">Barbearia</a>
+        <div class="solucoes">
+          <button class="solucoes-botao" type="button" aria-expanded="false">Soluções</button>
+          <div class="solucoes-lista">
+            <a class="opcao" href="../clinica/">Clínica</a>
+            <a class="opcao" href="./">Barbearia</a>
+          </div>
+        </div>
       </nav>
     </header>
     <main>
-      <section class="faixa barbearia">
-        <div class="faixa-miolo">
+      <section class="abertura barbearia">
+        <div class="abertura-miolo">
           <p class="olho">Barbearia</p>
-          <h1>O cliente marca. A cadeira não some do caixa.</h1>
+          <h1>O cliente marca. A cadeira entra no caixa.</h1>
           <p>
             Quem quer cortar o cabelo escolhe o horário sozinho. A equipe vê a agenda, o tempo
             parado e o que entrou no período.
           </p>
         </div>
       </section>
-      <section class="grade">
-        <article class="bloco">
-          <h2>Para o cliente</h2>
-          <ul>
-            <li>Página pública para marcar o horário.</li>
-            <li>Serviço, barbeiro e horário visíveis antes de confirmar.</li>
-            <li>Cancelamento pelo mesmo acesso.</li>
-          </ul>
-        </article>
-        <article class="bloco">
-          <h2>Para a barbearia</h2>
-          <ul>
-            <li>Agenda da equipe e carga horária de cada barbeiro.</li>
-            <li>Painel do dia, com a casa e o movimento.</li>
-            <li>Ociosidade: onde a cadeira ficou livre.</li>
-            <li>Faturamento por período e por barbeiro.</li>
-            <li>Cadastro de clientes e de serviços.</li>
-          </ul>
-        </article>
+      <section class="exemplo barbearia" id="exemplo">
+        <p class="olho">Exemplo do sistema</p>
+        <h2>Marque um horário. A casa vê na hora.</h2>
+        <p>Os nomes são de exemplo. Nada é gravado.</p>
+        <div class="telas">
+          <div class="tela" data-lado="cliente"></div>
+          <div class="tela" data-lado="casa"></div>
+        </div>
+      </section>
+      <section class="visor barbearia">
+        <div class="visor-topo">
+          <h2>A barbearia inteira, dos dois lados.</h2>
+          <div class="visor-abas">
+            <button type="button" class="ativo" data-aba="casa">A casa</button>
+            <button type="button" data-aba="cliente">O cliente</button>
+          </div>
+        </div>
+        <div class="visor-painel ativo" data-painel="casa">
+          <article>
+            <span>Faturamento</span>
+            <strong>O caixa de cada cadeira.</strong>
+            <p>O que entrou no dia, na semana e no período, com a comissão de cada barbeiro.</p>
+          </article>
+          <article>
+            <span>Ociosidade</span>
+            <strong>Onde a cadeira ficou livre.</strong>
+            <p>O tempo parado aparece ao lado do que foi faturado.</p>
+          </article>
+          <article>
+            <span>Agenda</span>
+            <strong>A equipe no mesmo quadro.</strong>
+            <p>Iniciar, concluir ou cancelar o horário sem perder o cliente de vista.</p>
+          </article>
+          <article>
+            <span>Carga horária</span>
+            <strong>O expediente de cada barbeiro.</strong>
+            <p>Serviços, clientes e a carga do dia ficam no mesmo sistema.</p>
+          </article>
+        </div>
+        <div class="visor-painel" data-painel="cliente">
+          <article>
+            <span>Agendamento</span>
+            <strong>O cliente marca sozinho.</strong>
+            <p>Uma página pública, sem precisar ligar para a barbearia.</p>
+          </article>
+          <article>
+            <span>Escolha</span>
+            <strong>Serviço, barbeiro e hora.</strong>
+            <p>O valor e a duração aparecem antes de confirmar.</p>
+          </article>
+          <article>
+            <span>Cancelamento</span>
+            <strong>Desmarca pelo mesmo acesso.</strong>
+            <p>O horário volta para a agenda da casa.</p>
+          </article>
+          <article>
+            <span>Caixa</span>
+            <strong>O corte entra no faturamento.</strong>
+            <p>Quando a casa conclui, o valor soma no período e na cadeira daquele barbeiro.</p>
+          </article>
+        </div>
       </section>
       <section class="chamada">
-        <h2>A demonstração é na chamada.</h2>
+        <h2>Quinze minutos na chamada.</h2>
         <p>
-          Cerca de 15 minutos, com dados de exemplo. Você vê um cliente marcando e a barbearia
-          acompanhando a cadeira e o caixa.
+          Você vê um cliente marcando e a barbearia acompanhando a cadeira e o caixa. Os dados são
+          de exemplo.
         </p>
-        <a href="mailto:kadan.admin@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20da%20barbearia">Pedir demonstração</a>
       </section>
     </main>
-    <footer class="rodape">Kadan · Barbearia</footer>
+    <footer class="rodape">
+      <span>Kadan · Barbearia</span>
+      <a href="../">Voltar ao início</a>
+    </footer>
+    <a class="whatsapp" href="https://wa.me/5515920081148?text=Ol%C3%A1%2C%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o%20da%20barbearia." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.15h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.15c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.15-1.53-1.15-2.92s.73-2.07.99-2.35c.26-.28.57-.35.76-.35h.55c.18 0 .41-.03.64.48.24.55.8 1.9.87 2.04.07.14.12.3.02.48-.09.18-.14.3-.27.46-.13.16-.28.35-.4.47-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.79.99.88 1.82 1.15 2.08 1.28.26.13.41.11.56-.07.15-.17.65-.76.82-1.02.17-.26.35-.21.58-.13.24.09 1.52.72 1.78.85.26.13.43.19.5.3.06.11.06.63-.18 1.31z"/></svg>
+    </a>
+    <script src="../site.js"></script>
+    <script src="exemplo.js"></script>
   </body>
 </html>
