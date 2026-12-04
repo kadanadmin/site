@@ -1,4 +1,4 @@
-# Kadan
+# Herpia
 
 Portfólio dos dois sistemas: clínica e barbearia.
 
