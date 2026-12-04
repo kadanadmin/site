@@ -1,5 +1,42 @@
 services:
+  api:
+    build: ./backend
+    environment:
+      DJANGO_DEBUG: "false"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-troque-esta-chave}
+      CLINICA_API_ORIGIN: ${CLINICA_API_ORIGIN:-http://host.docker.internal:8000}
+      SITE_ORIGIN: ${SITE_ORIGIN:-http://127.0.0.1:5001}
+      SQLITE_NAME: /app/data/site.sqlite3
+      MENSALIDADE_VALOR: ${MENSALIDADE_VALOR:-}
+      MP_CLIENT_ID: ${MP_CLIENT_ID:-}
+      MP_CLIENT_SECRET: ${MP_CLIENT_SECRET:-}
+      MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN:-}
+      MP_WEBHOOK_SECRET: ${MP_WEBHOOK_SECRET:-}
+      MP_ADMIN_TOKEN: ${MP_ADMIN_TOKEN:-}
+    volumes:
+      - site-data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_CLINICA_ORIGIN: ${NEXT_PUBLIC_CLINICA_ORIGIN:-http://127.0.0.1:3000}
+    environment:
+      API_ORIGIN: http://api:8000
+    depends_on:
+      - api
+
   nginx:
-    build: .
+    image: nginx:1.28-alpine
     ports:
       - "${HOST_PORT:-5001}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+      - web
+
+volumes:
+  site-data:
