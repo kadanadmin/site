@@ -1,0 +1,42 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-producao
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, producao]
+    environment: producao
+    env:
+      REF: ${{ github.ref_name }}
+      AMBIENTE: producao
+    defaults:
+      run:
+        working-directory: /opt/site
+    steps:
+      - name: Buscar versão
+        run: |
+          git fetch origin --tags --prune --force
+          if git rev-parse --verify --quiet "origin/$REF" >/dev/null; then
+            git checkout --force --detach "origin/$REF"
+          else
+            git checkout --force --detach "$REF"
+          fi
+
+      - name: Subir containers
+        run: |
+          docker compose up -d --build --remove-orphans
+          docker compose restart nginx
+
+      - name: Registrar deploy
+        run: |
+          SHA=$(git rev-parse --short HEAD)
+          echo "$(date '+%Y-%m-%d %H:%M') $AMBIENTE $REF $SHA ${{ github.actor }}" >> deploys.log
+          echo "Deploy em **$AMBIENTE** de \`$REF\` no commit \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Limpar imagens antigas
+        run: docker image prune -f
